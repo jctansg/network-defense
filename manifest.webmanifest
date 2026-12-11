@@ -1,0 +1,18 @@
+{
+  "name": "Network Defense",
+  "short_name": "Net Defense",
+  "description": "Network Defense is a browser tower-defense game: hostile packets travel a cyan conduit from the internet to your corporate database. Deploy firewalls, antivirus gateways, IPS and IDS sensors to survive 20 escalating waves.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04060c",
+  "theme_color": "#04060c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
