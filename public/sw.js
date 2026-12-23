@@ -3,7 +3,7 @@
 // Cache API, so the game keeps working offline. Everything the game needs is
 // same-origin or Google Fonts — there are no backend calls to intercept.
 
-const CACHE = 'network-defense-v1';
+const CACHE = 'network-defense-v2';
 
 // Origins we treat as immutable CDN assets (versioned URLs, safe to cache
 // aggressively). Covers Google Fonts.

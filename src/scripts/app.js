@@ -10,9 +10,8 @@
  *
  * @module app
  */
-import { t as tr, applyStaticI18n } from './i18n.js';
+import { t as tr } from '../lib/i18n.js';
 
-applyStaticI18n();
 
 /* ============================================================================
    0. SMALL UTILITIES
@@ -1941,11 +1940,11 @@ if (langSelect) {
   const langItems = [...langMenu.querySelectorAll('li')];
   const langFull = langBtn.querySelector('.lang-full');
   const langCode = langBtn.querySelector('.lang-code');
-  const curFile = location.pathname.split('/').pop() || 'index.html';
+  const curLang = document.documentElement.dataset.lang || 'en';
   /** Mark the option matching this page and sync the button labels. */
   const markLang = () => {
     langItems.forEach(li => {
-      const on = li.dataset.value === curFile;
+      const on = li.dataset.lang === curLang;
       li.setAttribute('aria-selected', on ? 'true' : 'false');
       if (on) { langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
     });

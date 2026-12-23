@@ -12,7 +12,13 @@
 // characters across languages: it is the vocabulary used by the simulated UI.
 
 /** Two-letter language code picked from <html lang>, defaulting to English. */
-const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+const LANG = (function resolveLang() {
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.dataset.lang;
+  if (code) return String(code).toLowerCase();
+  const tag = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  return tag || 'en';
+})();
 
 /** All UI dictionaries. English (`en`) is the fallback for missing keys. */
 const STR = {
@@ -2044,6 +2050,21 @@ const dict = STR[LANG] || STR.en;
  * @param {Object.<string, *>} [vars] - values for {placeholder} substitution
  * @returns {string} translated, interpolated text
  */
+/**
+ * Translate a key for an explicit language, interpolating `{name}` placeholders.
+ * @param {string} lang - dictionary key (e.g. 'zh', 'vn')
+ * @param {string} key
+ * @param {Object<string,string|number>} [vars]
+ * @returns {string}
+ */
+export function translate(lang, key, vars) {
+  const d = STR[lang] || STR.en;
+  let s = d[key] !== undefined ? d[key] : STR.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+
 export function t(key, vars) {
   let s = dict[key] !== undefined ? dict[key] : STR.en[key];
   if (s === undefined) s = key;
